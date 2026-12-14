@@ -27,6 +27,13 @@ interface TripContextType {
 
 const TripContext = createContext<TripContextType | undefined>(undefined);
 
+// Returns a YYYY-MM-DD string `days` from today, so demo trips never go stale.
+const daysFromNow = (days: number): string => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split("T")[0];
+};
+
 // Mock initial trips for demonstration
 const initialTrips: Trip[] = [
   {
@@ -36,14 +43,14 @@ const initialTrips: Trip[] = [
     tripType: "offering",
     from: "Madrid",
     to: "Barcelona",
-    date: "2025-01-20",
+    date: daysFromNow(5),
     time: "09:00",
     price: 25,
     seats: 4,
     availableSeats: 3,
     car: "Toyota Corolla",
     notes: "Non-smoking car, music welcome!",
-    createdAt: "2025-01-15T10:00:00Z"
+    createdAt: new Date().toISOString()
   },
   {
     id: "2",
@@ -52,14 +59,14 @@ const initialTrips: Trip[] = [
     tripType: "offering",
     from: "Valencia",
     to: "Madrid",
-    date: "2025-01-21",
+    date: daysFromNow(6),
     time: "15:30",
     price: 20,
     seats: 3,
     availableSeats: 2,
     car: "Honda Civic",
     notes: "Pet-friendly, comfortable ride",
-    createdAt: "2025-01-15T11:00:00Z"
+    createdAt: new Date().toISOString()
   },
   {
     id: "3",
@@ -68,14 +75,14 @@ const initialTrips: Trip[] = [
     tripType: "offering",
     from: "Sevilla",
     to: "Granada",
-    date: "2025-01-22",
+    date: daysFromNow(7),
     time: "08:00",
     price: 12,
     seats: 2,
     availableSeats: 1,
     car: "Renault Clio",
     notes: "Early departure, coffee stops included",
-    createdAt: "2025-01-15T12:00:00Z"
+    createdAt: new Date().toISOString()
   },
   {
     id: "4",
@@ -84,13 +91,13 @@ const initialTrips: Trip[] = [
     tripType: "looking",
     from: "Madrid",
     to: "Valencia",
-    date: "2025-01-23",
+    date: daysFromNow(8),
     time: "14:00",
     price: 15,
     seats: 1,
     availableSeats: 1,
     notes: "Looking for a comfortable ride, can share fuel costs",
-    createdAt: "2025-01-15T13:00:00Z"
+    createdAt: new Date().toISOString()
   }
 ];
 
